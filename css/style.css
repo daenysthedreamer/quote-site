@@ -78,4 +78,52 @@ a {
 
 .fadeInUp-animation {
     animation: 1.5s fadeInUp;
+    color: #000;
+}
+
+input[type="search"],
+.searchbtn {
+    border: 1px solid #d3d3d3;
+    border-radius: 8px;
+    padding: 8px
+}
+
+input[type="search"]:focus {
+    outline: none;
+}
+
+.searchbtn:active {
+    background-color: #858585;
+    color: #fff;
+}
+
+.inputgroup {
+    margin: 20px auto;
+}
+
+.inputgroup button,
+.inputgroup input {
+    width: 100%;
+}
+
+.quoteItem {
+    display: flex;
+    border-bottom: solid 2px #000;
+    padding: 20px;
+}
+
+.quoteItem:first-of-type {
+    border-top: solid 2px #000;
+}
+
+.quoteText {
+    margin-right: auto;
+}
+
+.quoteBtns {
+    margin: auto 0;
+}
+
+.author {
+    color:#707070;
 }
