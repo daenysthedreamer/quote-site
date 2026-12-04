@@ -37,7 +37,7 @@ body {
     border-bottom: 2px solid black;
 }
 
-a {
+.inactive {
     position: relative;
     color: #000;
     text-decoration: none;
@@ -62,6 +62,16 @@ a {
 
 .inactive:hover::before {
     transform: scaleX(1);
+}
+
+.quoteRandom{
+    background-color: #ffdfab9c;
+    height: 450px;
+    width: 45%;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
 }
 
 @keyframes fadeInUp {
