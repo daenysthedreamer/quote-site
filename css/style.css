@@ -64,14 +64,10 @@ body {
     transform: scaleX(1);
 }
 
-.quoteRandom{
+.quote-card {
     background-color: #ffdfab9c;
-    height: 450px;
-    width: 45%;
     border-radius: 25px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
+    padding: 16px;
 }
 
 @keyframes fadeInUp {
