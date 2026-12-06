@@ -3,9 +3,13 @@
 body {
     font-family: "Playfair Display", serif;
     font-optical-sizing: auto;
-    font-weight: 400;
+    font-weight: 500;
     font-style: normal;
     color: #000;
+}
+
+main {
+    min-height: 100vh;
 }
 
 .hero {
@@ -122,7 +126,7 @@ input[type="search"]:focus {
     padding: 20px;
 }
 
-.quoteItem:first-of-type {
+.quoteItem:first {
     border-top: solid 2px #000;
 }
 
@@ -132,6 +136,23 @@ input[type="search"]:focus {
 
 .quoteBtns {
     margin: auto 0;
+    text-align: center;
+}
+
+.quoteBtns button {
+    margin: 3px 0;
+    width: 100%;
+}
+
+.quoteText {
+    margin-top: auto;
+    margin-bottom: auto;
+    max-width: 50%;
+}
+
+.quote {
+    font-size: 20px;
+    padding-bottom: 3px;
 }
 
 .author {
