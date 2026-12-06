@@ -70,6 +70,10 @@ body {
     padding: 16px;
 }
 
+.countdownQuiz{
+    font-size: 225px;
+}
+
 @keyframes fadeInUp {
     0% {
         transform: translateY(100%);
