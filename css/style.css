@@ -78,6 +78,23 @@ main {
     font-size: 225px;
 }
 
+.typewriter {
+    display: inline-block;
+    text-align: left;
+}
+
+.typewriter::after {
+    content: "|";
+    font-weight: normal;
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
 @keyframes fadeInUp {
     0% {
         transform: translateY(100%);
