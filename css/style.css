@@ -122,12 +122,10 @@ input[type="search"]:focus {
 
 .quoteItem {
     display: flex;
-    border-bottom: solid 2px #000;
+    border: 1px solid #b1b1b1b6;
+    border-radius: 12px;
     padding: 20px;
-}
-
-.quoteItem:first {
-    border-top: solid 2px #000;
+    margin-bottom: 20px;
 }
 
 .quoteText {
