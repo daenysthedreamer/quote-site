@@ -8,10 +8,6 @@ body {
     color: #000;
 }
 
-main {
-    min-height: 100vh;
-}
-
 .hero {
     position: relative;
     min-height: 550px;
@@ -88,6 +84,7 @@ main {
     font-weight: normal;
     animation: blink 0.8s step-end infinite;
 }
+
 
 @keyframes blink {
     50% {
