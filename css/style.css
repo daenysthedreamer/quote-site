@@ -8,9 +8,13 @@ body {
     color: #000;
 }
 
-a {
+button a {
     color: #fff;
     text-decoration: none;
+}
+
+form a {
+    cursor: pointer;
 }
 
 .hero {

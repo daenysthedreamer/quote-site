@@ -1,13 +1,14 @@
-const loginbtn = document.querySelector(".loginbtn");
+const registerbtn = document.querySelector(".registerbtn");
 var username, password;
 const myModal = new bootstrap.Modal('.modal')
 var modalTitle = document.querySelector(".modal-title")
 var modalHeader = document.querySelector(".modal-header")
 var modalBody = document.querySelector(".modal-body")
+var usernameInput = document.querySelector('.username');
+var passwordInput = document.querySelector('.password');
+var passwordAgainInput = document.querySelector('.passwordAgain');
 
-loginbtn.addEventListener('click', () => {
-    var usernameInput = document.querySelector('.username');
-    var passwordInput = document.querySelector('.password');
+registerbtn.addEventListener('click', () => {
 
     if (usernameInput.value != "" && passwordInput.value != "") {
         username = usernameInput.value;
@@ -87,6 +88,25 @@ document.querySelector('.btn-close').addEventListener('click', () => {
     setTimeout(() => {
         modalHeader.classList.remove(`bg-${color}`);
     }, 1000);
+})
+
+var registerSwitch = document.querySelector('.registerSwitch')
+var currentState = (registerSwitch.innerHTML == "Log in!") // ha igaz, akkor register látszik, ha hamis, a login
+registerSwitch.addEventListener('click', () => {
+    if (currentState) {
+        registerSwitch.innerHTML = "Register!"
+        document.querySelector(".loginModalTitle").innerHTML = "Sign into your account!"
+        document.querySelector(".registerbtn").classList.toggle("d-none")
+        document.querySelector(".loginbtn").classList.toggle("d-none")
+    }
+    else {
+        registerSwitch.innerHTML = "Log in!"
+        document.querySelector(".loginModalTitle").innerHTML = "Sign up for an account!"
+        document.querySelector(".registerbtn").classList.toggle("d-none")
+        document.querySelector(".loginbtn").classList.toggle("d-none")
+    }
+    currentState = (registerSwitch.innerHTML == "Log in!")
+    passwordAgainInput.classList.toggle('d-none', !currentState)
 })
 
 typeLetter();

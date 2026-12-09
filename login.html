@@ -32,7 +32,6 @@
                         <li class="nav-item fs-4">
                             <a class="nav-link inactive" href="#">Profile</a>
                         </li>
-                        <button class="btn btn-dark rounded-pill px-4" type="button" disabled>Login</button>
                     </ul>
                 </div>
             </div>
@@ -45,7 +44,7 @@
                 <div class="mb-3">
                     <span class="fs-1 fw-bold typewriter">QuoteBase</span>
                 </div>
-                <h5 class="fw-normal mb-4" id="loginModalTitle">Sign into your account</h5>
+                <h5 class="fw-normal mb-4 loginModalTitle">Sign up for an account!</h5>
                 <div class="form-floating mb-4">
                     <input type="text" class="form-control username" placeholder="Username" />
                     <label>Username</label>
@@ -54,11 +53,16 @@
                     <input type="password" class="form-control password" placeholder="Password" />
                     <label>Password</label>
                 </div>
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control passwordAgain" placeholder="Repeat password" />
+                    <label>Repeat password</label>
+                </div>
                 <div class="d-grid mb-4">
-                    <button class="btn btn-dark btn-lg loginbtn" type="button">Login</button>
+                    <button class="btn btn-dark btn-lg registerbtn" type="button">Register</button>
+                    <button class="btn btn-dark btn-lg loginbtn d-none" type="button">Log in</button>
                 </div>
                 <a class="small text-body-secondary" href="#!">Forgot password?</a>
-                <p class="mb-5">Don't have an account? <a href="#!">Register here</a></p>
+                <p class="mb-5">Already have an account? <a class="registerSwitch">Log in!</a></p>
                 <a href="#!" class="small text-body-secondary">Terms of use.</a>
                 <a href="#!" class="small text-body-secondary">Privacy policy</a>
             </form>
