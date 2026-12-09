@@ -32,7 +32,7 @@
                         <li class="nav-item fs-4">
                             <a class="nav-link inactive" href="#">Profile</a>
                         </li>
-                            <button class="btn btn-dark rounded-pill px-4" type="button" disabled>Login</button>
+                        <button class="btn btn-dark rounded-pill px-4" type="button" disabled>Login</button>
                     </ul>
                 </div>
             </div>
@@ -47,15 +47,15 @@
                 </div>
                 <h5 class="fw-normal mb-4" id="loginModalTitle">Sign into your account</h5>
                 <div class="form-floating mb-4">
-                    <input type="email" class="form-control" placeholder="Email address" />
-                    <label>Email address</label>
+                    <input type="text" class="form-control username" placeholder="Username" />
+                    <label>Username</label>
                 </div>
                 <div class="form-floating mb-4">
-                    <input type="password" class="form-control" placeholder="Password" />
+                    <input type="password" class="form-control password" placeholder="Password" />
                     <label>Password</label>
                 </div>
                 <div class="d-grid mb-4">
-                    <button class="btn btn-dark btn-lg" type="button">Login</button>
+                    <button class="btn btn-dark btn-lg loginbtn" type="button">Login</button>
                 </div>
                 <a class="small text-body-secondary" href="#!">Forgot password?</a>
                 <p class="mb-5">Don't have an account? <a href="#!">Register here</a></p>
@@ -68,8 +68,26 @@
     <footer class="border-top border-2 border-black mt-5 mb-0">
         <p class="text-center fw-bold fs-5 py-3">2026 &copy; All rights reserved. &bull; bankitatabanya.hu</p>
     </footer>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/Quote.js"></script>
+    <script src="js/login.js"></script>
 </body>
 
 </html>

@@ -15,38 +15,4 @@ async function getRandomQuote() {
     }
 }
 
-const typewriter = document.querySelector(".typewriter");
-const typewriterText = typewriter.textContent;
-let typewriterIndex = 0;
-typewriter.textContent = "";
-
-function reserveTypewriterWidth() {
-    if (typewriter.style.minWidth || typewriter.offsetParent === null) return;
-    typewriter.textContent = typewriterText;
-    typewriter.style.minWidth = typewriter.offsetWidth + "px";
-}
-
-function typeLetter() {
-    reserveTypewriterWidth();
-    if (typewriterIndex < typewriterText.length) {
-        typewriterIndex++;
-        typewriter.textContent = typewriterText.slice(0, typewriterIndex);
-        setTimeout(typeLetter, 150);
-    } else {
-        setTimeout(deleteLetter, 5000);
-    }
-}
-
-function deleteLetter() {
-    reserveTypewriterWidth();
-    if (typewriterIndex > 0) {
-        typewriterIndex--;
-        typewriter.textContent = typewriterText.slice(0, typewriterIndex);
-        setTimeout(deleteLetter, 100);
-    } else {
-        setTimeout(typeLetter, 500);
-    }
-}
-
 getRandomQuote();
-typeLetter();
