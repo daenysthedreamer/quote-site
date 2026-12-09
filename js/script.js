@@ -8,7 +8,7 @@ async function getRandomQuote() {
         document.querySelector(".quoteRandom").innerHTML = `
         <h2 class="fs-2 py-2">Quote Of The Moment</h2>
         <h2 class="fw-bold fs-4 text-center py-5 fadeInUp-animation">❝${rndquote.getQuote()}❞</h2>
-        <p class="text-dark-secondary fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote.getAuthor()}</em></p>
+        <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote.getAuthor()}</em></p>
         `
     } catch (error) {
         alert(error)

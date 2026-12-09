@@ -94,6 +94,12 @@ form a {
     animation: blink 0.8s step-end infinite;
 }
 
+@media (max-width: 768px) {
+    .playbtn, .discoverbtn, .authorName{
+        text-align: center !important;
+    }
+}
+
 
 @keyframes blink {
     50% {
