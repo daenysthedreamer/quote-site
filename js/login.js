@@ -1,4 +1,5 @@
 const registerbtn = document.querySelector(".registerbtn");
+const loginbtn = document.querySelector(".loginbtn")
 var username, password;
 const myModal = new bootstrap.Modal('.modal')
 var modalTitle = document.querySelector(".modal-title")
@@ -14,6 +15,20 @@ registerbtn.addEventListener('click', () => {
         username = usernameInput.value;
         password = passwordInput.value;
         saveUser();
+        usernameInput.value = passwordInput.value = "";
+    }
+    else {
+        alert("szia")
+    }
+})
+
+loginbtn.addEventListener('click', async () => {
+    if (usernameInput.value != "" && passwordInput.value != "") {
+        username = usernameInput.value;
+        password = passwordInput.value;
+        var szitu = await loginUser(username, password);
+        if (szitu == true) alert(szitu.toString());
+        else alert(szitu);
         usernameInput.value = passwordInput.value = "";
     }
     else {
@@ -39,6 +54,33 @@ async function saveUser() {
         }
     } catch (error) {
         alert(error);
+    }
+}
+
+var loggedUser;
+async function loginUser(username, password) {
+    try {
+        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/quoteusers");
+        var data = await response.json();
+        var goodUser = false;
+        var goodPassword = false;
+        for (let i = 0; i < data.length; i++) {
+            console.log(data[i])
+            if (data[i].username == username) {
+                goodUser = true;
+                if (data[i].password == password) {
+                    goodPassword = true;
+                    loggedUser = new User(username, data[i].id);
+                    localStorage.setItem("loggedInUser", JSON.stringify(loggedUser));
+                }
+            }
+        }
+
+        if (goodUser && goodPassword) return loggedUser;
+        else if (goodUser && !goodPassword) return "Wrong password!"
+        else if (!goodUser) return "User doesn't exist!"
+    } catch (error) {
+        alert (error);
     }
 }
 
@@ -92,7 +134,7 @@ document.querySelector('.btn-close').addEventListener('click', () => {
 
 var registerSwitch = document.querySelector('.registerSwitch')
 var currentState = (registerSwitch.innerHTML == "Log in!") // ha igaz, akkor register látszik, ha hamis, a login
-registerSwitch.addEventListener('click', () => {
+registerSwitch.addEventListener('click', function swapState() {
     if (currentState) {
         registerSwitch.innerHTML = "Register!"
         document.querySelector(".loginModalTitle").innerHTML = "Sign into your account!"

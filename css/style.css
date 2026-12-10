@@ -17,6 +17,10 @@ form a {
     cursor: pointer;
 }
 
+form div.mb-3 {
+    text-align: center;
+}
+
 .hero {
     position: relative;
     min-height: 550px;
@@ -186,9 +190,4 @@ input[type="search"]:focus {
 
 .author {
     color: #707070;
-}
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
 }
