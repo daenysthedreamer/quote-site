@@ -43,10 +43,35 @@
 
     <main>
         <section>
-            <p class="countdownQuiz m-0 position-fixed top-50 start-50 translate-middle"><span
+            <p class="countdownQuiz m-0"><span
                     class="countdownNumber">3</span></p>
-            <div class="quizContent">
+            <div class="quizContent container py-5 d-none">
+                <div class="row">
+                    <p class="col-4 fs-5">Question <span class="questionNumber">1</span> / 5</p>
+                    <p class="col-4 fs-5 text-center">Score: <span class="score">0</span></p>
+                    <p class="col-4 fs-5 fw-bold text-end timer">15</p>
+                </div>
 
+                <h2 class="fw-bold fs-4 text-center py-5 quizQuote"></h2>
+                <p class="text-center fs-5">Who said this?</p>
+
+                <div class="d-grid gap-2 col-md-6 mx-auto">
+                    <button class="btn btn-outline-dark rounded-pill answerButton" type="button"></button>
+                    <button class="btn btn-outline-dark rounded-pill answerButton" type="button"></button>
+                    <button class="btn btn-outline-dark rounded-pill answerButton" type="button"></button>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button class="btn btn-dark rounded-pill px-4 nextButton d-none" type="button">Next
+                        question</button>
+                </div>
+            </div>
+
+            <div
+                class="quizResults container py-5 text-center d-none">
+                <h2 class="fs-2 py-2">Your score</h2>
+                <p class="fs-4 py-3"><span class="finalScore">0</span> / 5</p>
+                <a href="quiz.html" class="btn btn-dark rounded-pill px-4">Play again</a>
             </div>
         </section>
     </main>

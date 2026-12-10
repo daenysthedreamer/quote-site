@@ -98,12 +98,14 @@ registerSwitch.addEventListener('click', () => {
         document.querySelector(".loginModalTitle").innerHTML = "Sign into your account!"
         document.querySelector(".registerbtn").classList.toggle("d-none")
         document.querySelector(".loginbtn").classList.toggle("d-none")
+        document.querySelector(".RegisterLabel").classList.toggle("d-none")
     }
     else {
         registerSwitch.innerHTML = "Log in!"
         document.querySelector(".loginModalTitle").innerHTML = "Sign up for an account!"
         document.querySelector(".registerbtn").classList.toggle("d-none")
         document.querySelector(".loginbtn").classList.toggle("d-none")
+        document.querySelector(".RegisterLabel").classList.toggle("d-none")
     }
     currentState = (registerSwitch.innerHTML == "Log in!")
     passwordAgainInput.classList.toggle('d-none', !currentState)
