@@ -21,6 +21,10 @@ form div.mb-3 {
     text-align: center;
 }
 
+.user {
+    cursor: pointer;
+}
+
 .hero {
     position: relative;
     min-height: 550px;

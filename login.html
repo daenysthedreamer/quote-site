@@ -19,9 +19,9 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav mx-auto mb-0 mb-lg-0">
+                    <ul class="navbar-nav me-auto mb-0 mb-lg-0">
                         <li class="nav-item pe-5 fs-4">
-                            <a class="nav-link inactive" href="index.html">Home</a>
+                            <a class="nav-link active" href="index.html">Home</a>
                         </li>
                         <li class="nav-item pe-5 fs-4">
                             <a class="nav-link inactive" href="search.html">Search</a>
@@ -32,10 +32,17 @@
                         <li class="nav-item fs-4 pe-5">
                             <a class="nav-link inactive" href="profile.html">Profile</a>
                         </li>
-                        <li class="nav-item fs-4 mt-auto mb-auto">
-                            <a href="login.html"><button class="btn btn-dark rounded-pill px-4" type="button">Register</button></a>
-                        </li>
                     </ul>
+                    <div class="nav-item fs-4 mt-auto mb-auto user d-none">
+                            <span class="px-4 me-3"></span>
+                    </div>
+                    <div class="nav-item fs-4 mt-auto mb-auto btns">
+                        <a href="login.html"><button class="btn btn-dark rounded-pill px-4 navRegister"
+                                type="button">Register</button></a>
+                        <a href="login.html"><button class="btn btn-dark rounded-pill px-4 navSignOut d-none"
+                                type="button">Sign out</button></a>
+                    </div>
+
                 </div>
             </div>
         </nav>
@@ -95,6 +102,7 @@
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/Quote.js"></script>
     <script src="js/User.js"></script>
+    <script src="js/usercheck.js"></script>
     <script src="js/login.js"></script>
 </body>
 

@@ -26,9 +26,16 @@ loginbtn.addEventListener('click', async () => {
     if (usernameInput.value != "" && passwordInput.value != "") {
         username = usernameInput.value;
         password = passwordInput.value;
-        var szitu = await loginUser(username, password);
-        if (szitu == true) alert(szitu.toString());
-        else alert(szitu);
+        var loginStatus = await loginUser(username, password);
+        if (!(loginStatus instanceof User)) {
+            alert("balhé")
+        }
+        else {
+            showModal("success", "Success", "You have successfully logged in! Redirecting...")
+            setTimeout(() => {
+                window.location.replace("index.html")
+            }, 1500);
+        }
         usernameInput.value = passwordInput.value = "";
     }
     else {
