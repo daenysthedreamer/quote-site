@@ -87,8 +87,15 @@ form div.mb-3 {
     padding: 16px;
 }
 
-.countdownQuiz{
+.countdownQuiz,
+.quizContent,
+.quizResults{
     font-size: 225px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    
 }
 
 .typewriter {
@@ -106,6 +113,16 @@ form div.mb-3 {
     .discoverbtn,
     .authorName,
     .loginPanel {
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 768px){
+    .quizContent{
+        margin-top: 50px;
+    }
+    .countdownQuiz,
+    .questionCounter{
         text-align: center !important;
     }
 }

@@ -1,3 +1,7 @@
+const marqueeTop = document.querySelector(".marqueeTop")
+const marqueeBottom = document.querySelector(".marqueeBottom")
+const topQuote = document.querySelector(".topQuote")
+const bottomQuote = document.querySelector(".bottomQuote")
 var rndquote;
 
 async function getRandomQuote() {
@@ -15,4 +19,5 @@ async function getRandomQuote() {
     }
 }
 
+   
 getRandomQuote();

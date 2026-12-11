@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QuoteBase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.css">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.2/font/bootstrap-icons.css"
         integrity="sha512-TaOOZmGes1EhIDECEyGe6TvpO9cRZdoN8NyUHeF2i+wInpfawKciQiv3M+8y0g0xosSgaKVERDi8MDK/4NG+zA=="
@@ -57,9 +58,9 @@
                     class="countdownNumber">3</span></p>
             <div class="quizContent container py-5 d-none">
                 <div class="row">
-                    <p class="col-4 fs-5">Question <span class="questionNumber">1</span> / 5</p>
+                    <p class="col-4 fs-5 questionCounter text-center">Question<br> <span class="questionNumber">1</span> / 5</p>
+                    <p class="col-4 fs-5 text-center"><i class="bi bi-clock"></i><br><span class="fw-bold timer">15</span></p>
                     <p class="col-4 fs-5 text-center">Score: <span class="score">0</span></p>
-                    <p class="col-4 fs-5 fw-bold text-end timer">15</p>
                 </div>
 
                 <h2 class="fw-bold fs-4 text-center py-5 quizQuote"></h2>
@@ -70,11 +71,11 @@
                     <button class="btn btn-outline-dark rounded-pill answerButton" type="button"></button>
                     <button class="btn btn-outline-dark rounded-pill answerButton" type="button"></button>
                 </div>
-
-                <div class="text-center pt-4">
-                    <button class="btn btn-dark rounded-pill px-4 nextButton d-none" type="button">Next
+                <div class="text-center">
+                    <button class="btn btn-dark rounded-pill nextButton d-none" type="button">Next
                         question</button>
                 </div>
+                
             </div>
 
             <div
