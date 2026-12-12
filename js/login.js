@@ -15,7 +15,7 @@ registerbtn.addEventListener('click', () => {
         username = usernameInput.value;
         password = passwordInput.value;
         saveUser();
-        usernameInput.value = passwordInput.value = "";
+        usernameInput.value = passwordInput.value = passwordAgainInput.value = "";
     }
     else {
         alert("szia")

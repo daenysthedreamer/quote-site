@@ -87,16 +87,35 @@ form div.mb-3 {
     padding: 16px;
 }
 
-.countdownQuiz,
-.quizContent,
-.quizResults{
+.quote-list {
+    height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+@media (min-width: 992px) {
+    .quote-list-fill {
+        flex-grow: 1;
+        height: 0;
+    }
+}
+
+.countdownQuiz{
     font-size: 225px;
     position: absolute;
     top: 50%;
     left: 50%;
     translate: -50% -50%;
-    
 }
+
+.quizContent,
+.quizResults{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
 
 .typewriter {
     display: inline-block;
@@ -126,7 +145,6 @@ form div.mb-3 {
         text-align: center !important;
     }
 }
-
 
 @keyframes blink {
     50% {
