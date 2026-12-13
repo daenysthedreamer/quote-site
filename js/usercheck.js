@@ -8,12 +8,14 @@ var usernameArea = document.querySelector('.nav-item span');
 var navBtns = document.querySelector('.btns')
 var navRegister = document.querySelector('.navRegister')
 var navSignOut = document.querySelector('.navSignOut')
+var profileLink = document.querySelector('.profileLink')
 
 function loadNav() {
     usernameItem.classList.toggle('d-none', !isLogged);
     usernameArea.classList.toggle('d-none', !isLogged);
-    navRegister.classList.toggle('d-none', isLogged)
+    navRegister.classList.toggle('d-none', isLogged);
     navSignOut.classList.toggle('d-none', !isLogged);
+    profileLink.href = (isLogged) ? "profile.html" : "login.html"
 
     console.log(userjson)
     console.log(userjson.username)

@@ -33,7 +33,7 @@
                             <a class="nav-link inactive" href="quiz.html">Quiz</a>
                         </li>
                         <li class="nav-item fs-4 pe-5">
-                            <a class="nav-link active" href="profile.html">Profile</a>
+                            <a class="nav-link inactive profileLink" href="profile.html">Profile</a>
                         </li>
                     </ul>
                     <div class="nav-item fs-4 mt-auto mb-auto user d-none">
@@ -58,21 +58,18 @@
                     <div class="card quote-card border-0 shadow-sm">
                         <div class="card-body">
                             <h3 class="card-title text-center mb-4">Write your own quote</h3>
-                            <form class="newQuoteForm" novalidate>
+                            <form>
                                 <div class="form-floating mb-4">
                                     <textarea class="form-control newQuoteText" placeholder="Your quote"
                                         id="newQuoteText" required></textarea>
                                     <label for="newQuoteText">Your quote</label>
-                                    <div class="invalid-feedback">Please enter a quote.</div>
+                                    <div class="invalid-feedback d-none">Your quote must be between 20 and 300 letters long!</div>
                                 </div>
-                                <div class="form-floating mb-4">
-                                    <input type="text" class="form-control newQuoteAuthor" placeholder="Author"
-                                        id="newQuoteAuthor" required>
-                                    <label for="newQuoteAuthor">Author</label>
-                                    <div class="invalid-feedback">Please enter the author.</div>
+                                <div class="mb-4">
+                                    <p class="fw-bold text-end fs-4">Author: <span class="authorSelf"></span></p>
                                 </div>
                                 <div class="text-end discoverbtn">
-                                    <button type="submit" class="btn btn-dark rounded-pill px-4 submitQuoteBtn">
+                                    <button type="button" class="btn btn-dark rounded-pill px-4 submitbtn">
                                         Submit &rarr;
                                     </button>
                                 </div>
@@ -106,6 +103,22 @@
     <footer class="border-top border-2 border-black mt-5 mb-0">
         <p class="text-center fw-bold fs-5 py-3">2026 &copy; All rights reserved. &bull; bankitatabanya.hu</p>
     </footer>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/Quote.js"></script>
     <script src="js/User.js"></script>

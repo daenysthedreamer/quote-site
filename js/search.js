@@ -49,7 +49,7 @@ function showQuotes() {
                         <div class="author">&bull; ${quotes[i].getAuthor()}</div>
                     </div>
                     <div class="quoteBtns">
-                        <button type="button" class="btn btn-outline-warning">Favorite</button>
+                        <button type="button" class="btn btn-outline-warning" onclick="favorite()">Favorite</button>
                     </div>
                 </div>
                 `

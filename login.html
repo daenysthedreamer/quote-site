@@ -30,7 +30,7 @@
                             <a class="nav-link inactive" href="quiz.html">Quiz</a>
                         </li>
                         <li class="nav-item fs-4 pe-5">
-                            <a class="nav-link inactive" href="profile.html">Profile</a>
+                            <a class="nav-link inactive profileLink" href="profile.html">Profile</a>
                         </li>
                     </ul>
                     <div class="nav-item fs-4 mt-auto mb-auto user d-none">
@@ -56,16 +56,19 @@
                 </div>
                 <h5 class="fw-normal mb-4 loginModalTitle">Sign up for an account!</h5>
                 <div class="form-floating mb-4">
-                    <input type="text" class="form-control username" placeholder="Username" />
+                    <input type="text" class="form-control username" placeholder="Username" required/>
                     <label>Username</label>
                 </div>
                 <div class="form-floating mb-4">
-                    <input type="password" class="form-control password" placeholder="Password" />
+                    <input type="password" class="form-control password" placeholder="Password" required/>
                     <label>Password</label>
                 </div>
                 <div class="form-floating mb-4">
-                    <input type="password" class="form-control passwordAgain" placeholder="Repeat password" />
+                    <input type="password" class="form-control passwordAgain" placeholder="Repeat password" required/>
                     <label class="RegisterLabel">Repeat password</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <div class="invalid-feedback d-none">yello</div>
                 </div>
                 <div class="mb-4">
                     <button class="btn btn-dark btn-lg registerbtn w-100" type="button">Register</button>
