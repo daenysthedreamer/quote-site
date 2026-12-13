@@ -11,7 +11,7 @@ class Quote {
         this.#author = author;
     }
     setQuote(quote) {
-        if (quote != "" && quote.length < 500) {
+        if (quote != "" && quote.length < 300) {
             this.#quote = quote;
         }
         else {
@@ -27,7 +27,7 @@ class Quote {
     }
 
     toString() {
-        return `{${this.getAuthor};${this.getQuote}}`
+        return `{${this.getAuthor()};${this.getQuote()}}`
     }
 
 }
