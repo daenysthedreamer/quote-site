@@ -1,4 +1,5 @@
 var quotes = []
+var userQuotes = [];
 var q;
 var quoteList = document.querySelector(".quoteList");
 var searchinput = document.querySelector(".searchinput");
@@ -7,20 +8,17 @@ var viewedPage = 0;
 var limit = 15;
 const searchbtn = document.querySelector(".searchbtn");
 
-const myModal = new bootstrap.Modal('.modal')
-var modalTitle = document.querySelector(".modal-title")
-var modalHeader = document.querySelector(".modal-header")
-var modalBody = document.querySelector(".modal-body")
-
 var nextbtn = document.querySelector('.next')
 var previousbtn = document.querySelector('.previous')
 var viewedspan = document.querySelector('p span.current')
 var limitspan = document.querySelector('p span.limit')
+var loginref = document.querySelector('.loginref');
 
 
 async function getQuotes(param) {
     try {
         quotes = [];
+        userQuotes = [];
         q = "";
         var response = await fetch(`https://dummyjson.com/quotes?limit=0`);
         var data = await response.json();
@@ -34,7 +32,7 @@ async function getQuotes(param) {
             }
             for (let i = 0; i < userQuotesData.length; i++) {
                 q = new Quote(userQuotesData[i].author, userQuotesData[i].quote)
-                quotes.push(q)
+                userQuotes.push(q)
             }
         }
         else if (param) {
@@ -47,24 +45,24 @@ async function getQuotes(param) {
             for (let i = 0; i < userQuotesData.length; i++) {
                 if (userQuotesData[i].quote.toLowerCase().includes(param.toLowerCase()) || userQuotesData[i].author.toLowerCase().includes(param.toLowerCase())) {
                     q = new Quote(userQuotesData[i].author, userQuotesData[i].quote);
-                    quotes.push(q);
+                    userQuotes.push(q);
                 }
             }
         }
     } catch (error) {
-        alert(error)
+        showModal('danger', 'Error', error + " - is CORS enabled?")
     }
 }
 
 function showQuotes() {
     quoteList.innerHTML = "";
-
+    var allQuotes = quotes.concat(userQuotes)
     var loadstart = viewedPage * limit
-    var loadend = Math.min(viewedPage * limit + limit, quotes.length)
+    var loadend = Math.min(viewedPage * limit + limit, allQuotes.length)
     viewedspan.innerHTML = `${loadstart + 1} - ${loadend}`
-    limitspan.innerHTML = quotes.length;
+    limitspan.innerHTML = allQuotes.length;
 
-    if (quotes.length > 0) {
+    if (allQuotes.length > 0) {
 
         for (let i = loadstart; i < loadend; i++) {
 
@@ -72,9 +70,9 @@ function showQuotes() {
                 <div class="quoteItem" >
                     <div class="quoteText">
                         <div class="quote">
-                        ❝${quotes[i].getQuote()}❞
+                        ❝${allQuotes[i].getQuote()}❞
                         </div>
-                        <div class="author">&bull; ${quotes[i].getAuthor()}</div>
+                        <div class="author">&bull; ${allQuotes[i].getAuthor()}</div>
                     </div>
                     <div class="quoteBtns">
                         <button type="button" class="btn btn-outline-warning" onclick="favorite(${i})">Favorite</button>
@@ -97,28 +95,70 @@ function showQuotes() {
         previousbtn.classList.remove('disabled')
     }
 }
+var favquotes, fq;
+async function loadFavQuotes() {
+    try {
+        favquotes = [];
+        fq = "";
+        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var data = await response.json();
+        console.log(data)
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].favoritedby == loggedUser.getAPIId()) {
+                console.log(data[i].favoritedby)
+                fq = new Quote(data[i].favoritedauthor, data[i].favoritedquote);
+                favquotes.push(fq);
+            }
+        }
+    } catch (error) {
+        showModal('danger', 'Error', error + " - is CORS enabled?")
+    }
+}
 
 async function favorite(index) {
     if (isLogged) {
+        var alreadyFavorited = false;
+        loginref.classList.add('d-none')
         try {
-            var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes", {
-                method: "POST",
-                headers: {
-                    "Content-type": "application/json"
-                },
-                body: JSON.stringify({
-                    "favoritedquote" : quotes[index].getQuote(),
-                    "favoritedauthor" : quotes[index].getAuthor(),
-                    "favoritedby" : loggedUser.getAPIId()
-                })
-            });
+            var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
             var data = await response.json();
-            if (data["message"] == "Data created") {
-                showModal("success", "Success", "Quote successfully added to your favorites!")
+            for (let i = 0; i < data.length; i++) {
+                if (data[i].favoritedquote == quotes[index].getQuote()) {
+                    if (data[i].favoritedby == loggedUser.getAPIId()) {
+                        alreadyFavorited = true;
+                    }
+                }
             }
         } catch (error) {
-            alert(error);
+            showModal('danger', 'Error', error + " - is CORS enabled?")
         }
+
+        if (!alreadyFavorited) {
+            try {
+                var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes", {
+                    method: "POST",
+                    headers: {
+                        "Content-type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        "favoritedquote": quotes[index].getQuote(),
+                        "favoritedauthor": quotes[index].getAuthor(),
+                        "favoritedby": loggedUser.getAPIId()
+                    })
+                });
+                var data = await response.json();
+                if (data["message"] == "Data created") {
+                    showModal("success", "Success", "Quote successfully added to your favorites!")
+                }
+            } catch (error) {
+                showModal('danger', 'Error', error + " - is CORS enabled?");
+            }
+        }
+        else showModal("danger", "Error", "You have already favorited this quote.")
+    }
+    else {
+        loginref.classList.remove('d-none')
+        showModal("danger", "Error", "You must be logged in to do this!")
     }
 }
 
@@ -146,18 +186,9 @@ searchbtn.addEventListener('click', async () => {
     showQuotes(viewedPage);
 })
 
-function showModal(color, title, text) {
-    modalHeader.classList.add(`bg-${color}`)
-    modalTitle.innerHTML = title;
-    modalBody.innerHTML = text;
 
-    myModal.show();
-}
-
-document.querySelector('.btn-close').addEventListener('click', () => {
-    setTimeout(() => {
-        modalHeader.classList.remove(`bg-${color}`);
-    }, 1000);
+loginref.addEventListener('click', () => {
+    window.location.replace("login.html")
 })
 
 document.addEventListener('DOMContentLoaded', async () => {

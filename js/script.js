@@ -21,7 +21,7 @@ async function getRandomQuote() {
         <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote2.getAuthor()}</em></p>
         `
     } catch (error) {
-        alert(error)
+        showModal('danger', 'Error', error + " - is CORS enabled?")
     }
 }
 
@@ -36,7 +36,7 @@ async function getRandomUserQuote() {
         <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rnduserquote.getAuthor()}</em></p>
         `
     } catch (error) {
-        alert(error)
+        showModal('danger', 'Error', error + " - is CORS enabled?")
     }
 }
 

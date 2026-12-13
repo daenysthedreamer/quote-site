@@ -9,6 +9,12 @@ var navBtns = document.querySelector('.btns')
 var navRegister = document.querySelector('.navRegister')
 var navSignOut = document.querySelector('.navSignOut')
 var profileLinks = document.querySelectorAll('.profileLink')
+var quizLinks = document.querySelectorAll('.quizLink')
+
+const myModal = new bootstrap.Modal('.modal')
+var modalTitle = document.querySelector(".modal-title")
+var modalHeader = document.querySelector(".modal-header")
+var modalBody = document.querySelector(".modal-body")
 
 function loadNav() {
     usernameItem.classList.toggle('d-none', !isLogged);
@@ -18,11 +24,28 @@ function loadNav() {
     profileLinks.forEach(obj => {
         obj.href = (isLogged) ? "profile.html" : "login.html"
     })
+    quizLinks.forEach(obj => {
+        obj.href = (isLogged) ? "quiz.html" : "login.html"
+    })
 
     console.log(userjson)
     console.log(userjson.username)
     usernameArea.innerHTML = `<i class="bi bi-person me-2"></i>${userjson.username}`
 }
+
+function showModal(color, title, text) {
+    modalHeader.classList.add(`bg-${color}`)
+    modalTitle.innerHTML = title;
+    modalBody.innerHTML = text;
+
+    myModal.show();
+}
+
+document.querySelectorAll('.modal-footer button').forEach(obj => obj.addEventListener('click', () => {
+    setTimeout(() => {
+        modalHeader.className = "modal-header text-white"
+    }, 500);
+}))
 
 navSignOut.addEventListener('click', () => {
     localStorage.clear();

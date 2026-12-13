@@ -1,11 +1,6 @@
 var submitbtn = document.querySelector(".submitbtn");
 var newQuoteText = document.querySelector(".newQuoteText");
 var authorSelf = document.querySelector(".authorSelf");
-const myModal = new bootstrap.Modal('.modal')
-var modalTitle = document.querySelector(".modal-title")
-var modalHeader = document.querySelector(".modal-header")
-var modalBody = document.querySelector(".modal-body")
-
 submitbtn.addEventListener("click", () => {
 
     var quote = newQuoteText.value;
@@ -13,7 +8,7 @@ submitbtn.addEventListener("click", () => {
 
     var valid = true;
 
-    if (quote.length < 20 || quote.length > 300) {
+    if (quote.length < 10 || quote.length > 300) {
         newQuoteText.classList.add("is-invalid");
         document.querySelector('.invalid-feedback').classList.remove('d-none')
         valid = false;
@@ -40,10 +35,10 @@ async function loadOwnQuotes() {
                 q = new Quote(data[i].author, data[i].quote);
                 quotes.push(q);
             }
-            
+
         }
     } catch (error) {
-        alert(error)
+        showModal('danger', 'Error', error + " - is CORS enabled?")
     }
 }
 
@@ -61,6 +56,47 @@ async function showOwnQuotes() {
                         ❝${quotes[i].getQuote()}❞
                         </div>
                         <div class="author text-end">&bull; ${quotes[i].getAuthor()}</div>
+                    </div>
+                </div>
+                `
+        }
+    }
+}
+
+var favquotes, fq
+async function loadFavQuotes() {
+    try {
+        favquotes = [];
+        fq = "";
+        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var data = await response.json();
+        console.log(data)
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].favoritedby == loggedUser.getAPIId()) {
+                console.log(data[i].favoritedby)
+                fq = new Quote(data[i].favoritedauthor, data[i].favoritedquote);
+                favquotes.push(fq);
+            }
+        }
+    } catch (error) {
+        showModal('danger', 'Error', error + " - is CORS enabled?")
+    }
+}
+
+var favQuotesList = document.querySelector('.favoriteQuotes')
+async function showFavQuotes() {
+    await loadFavQuotes()
+    favQuotesList.innerHTML = `<p class="fs-4 text-secondary text-center emptytext">No favorited quotes yet.</p>`
+    if (favquotes.length > 0) {
+        favQuotesList.innerHTML = ""
+        for (let i = 0; i < favquotes.length; i++) {
+            favQuotesList.innerHTML += `
+                <div class="quoteItem">
+                    <div class="w-100">
+                        <div class="quote">
+                        ❝${favquotes[i].getQuote()}❞
+                        </div>
+                        <div class="author text-end">&bull; ${favquotes[i].getAuthor()}</div>
                     </div>
                 </div>
                 `
@@ -87,25 +123,12 @@ async function saveQuote(q) {
             showOwnQuotes();
         }
     } catch (error) {
-        alert(error);
+        showModal('danger', 'Error', error + " - is CORS enabled?");
     }
 }
-
-function showModal(color, title, text) {
-    modalHeader.classList.add(`bg-${color}`)
-    modalTitle.innerHTML = title;
-    modalBody.innerHTML = text;
-
-    myModal.show();
-}
-
-document.querySelector('.btn-close').addEventListener('click', () => {
-    setTimeout(() => {
-        modalHeader.classList.remove(`bg-${color}`);
-    }, 1000);
-})
 
 document.addEventListener('DOMContentLoaded', async () => {
     authorSelf.innerHTML = loggedUser.getUsername();
     showOwnQuotes();
+    showFavQuotes();
 })

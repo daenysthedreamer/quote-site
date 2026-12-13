@@ -1,10 +1,6 @@
 const registerbtn = document.querySelector(".registerbtn");
 const loginbtn = document.querySelector(".loginbtn")
 var username, password;
-const myModal = new bootstrap.Modal('.modal')
-var modalTitle = document.querySelector(".modal-title")
-var modalHeader = document.querySelector(".modal-header")
-var modalBody = document.querySelector(".modal-body")
 
 var usernameInput = document.querySelector('.username');
 var passwordInput = document.querySelector('.password');
@@ -55,7 +51,7 @@ registerbtn.addEventListener('click', async () => {
             }
         }
     } catch (error) {
-        alert(error);
+        showModal('danger', 'Error', error)
     }
 
 
@@ -113,7 +109,7 @@ async function saveUser() {
             showModal("success", "Success", "Account successfully created!")
         }
     } catch (error) {
-        alert(error);
+        showModal('danger', 'Error', error);
     }
 }
 
@@ -140,7 +136,7 @@ async function loginUser(username, password) {
         else if (goodUser && !goodPassword) return "Wrong password!"
         else if (!goodUser) return "User doesn't exist!"
     } catch (error) {
-        alert(error);
+        showModal('danger', 'Error', error);
     }
 }
 
@@ -178,22 +174,8 @@ function deleteLetter() {
     }
 }
 
-function showModal(color, title, text) {
-    modalHeader.classList.add(`bg-${color}`)
-    modalTitle.innerHTML = title;
-    modalBody.innerHTML = text;
-
-    myModal.show();
-}
-
-document.querySelector('.btn-close').addEventListener('click', () => {
-    setTimeout(() => {
-        modalHeader.classList.remove(`bg-${color}`);
-    }, 1000);
-})
-
 var registerSwitch = document.querySelector('.registerSwitch')
-var currentState = (registerSwitch.innerHTML == "Log in!") // ha igaz, akkor register látszik, ha hamis, a login
+var currentState = (registerSwitch.innerHTML == "Log in!")
 registerSwitch.addEventListener('click', function swapState() {
     if (currentState) {
         registerSwitch.innerHTML = "Register!"

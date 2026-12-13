@@ -11,6 +11,7 @@ const buttons = document.querySelectorAll(".answerButton");
 const nextButton = document.querySelector(".nextButton");
 
 var allQuotes = [];
+var askedQuotes = [];
 var rightAuthor = "";
 var questionNumber = 1;
 var score = 0;
@@ -29,49 +30,86 @@ function countdown() {
   }
 }
 
+var favquotes, fq
+async function loadFavQuotes() {
+    try {
+        favquotes = [];
+        fq = "";
+        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var data = await response.json();
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].favoritedby == loggedUser.getAPIId()) {
+                fq = new Quote(data[i].favoritedauthor, data[i].favoritedquote);
+                favquotes.push(fq);
+            }
+        }
+    } catch (error) {
+        showModal('danger', 'Error', error + " - is CORS enabled?")
+    }
+}
+
 async function startQuiz() {
-  var response = await fetch("https://dummyjson.com/quotes?limit=100");
-  var data = await response.json();
-  allQuotes = data.quotes;
-  quizContent.classList.remove("d-none");
-  showQuestion();
+  await loadFavQuotes()
+  if (favquotes.length < 5) {
+    showModal("danger", "Error", "You must have at least 5 quotes added to your favorites to start the quiz!")
+    document.querySelector('.btn-secondary').addEventListener('click', () => {
+      window.location.replace("search.html")
+    })
+    document.querySelector('.btn-close').addEventListener('click', () => {
+      window.location.replace("search.html")
+    })
+  } else {
+    try {
+    var response = await fetch("https://dummyjson.com/quotes?limit=100");
+    var data = await response.json();
+    for (let i = 0; i < data.quotes.length; i++) {
+      var q = new Quote(data.quotes[i].author, data.quotes[i].quote)
+      allQuotes.push(q)
+    }
+    quizContent.classList.remove("d-none");
+    showQuestion();
+  } catch (error) {
+    showModal('danger', 'Error', error + " - is CORS enabled?")
+  }
+  }
+  
 }
 
 function showQuestion() {
-  var picked = [];
-  var authors = [];
-  while (picked.length < 3) {
-    var randomQuote = allQuotes[Math.floor(Math.random() * allQuotes.length)];
-    if (!authors.includes(randomQuote.author)) {
-      picked.push(randomQuote);
-      authors.push(randomQuote.author);
-    }
+  var question = favquotes[Math.floor(Math.random() * favquotes.length)];
+  while (askedQuotes.includes(question.getQuote())) {
+    question = favquotes[Math.floor(Math.random() * favquotes.length)];
   }
+  askedQuotes.push(question.getQuote());
+
+  var picked = [question.getAuthor()];
+  while (picked.length < 3) {
+    var a = allQuotes[Math.floor(Math.random() * allQuotes.length)].getAuthor();
+    if (!picked.includes(a)) picked.push(a);
+  }
+  picked.sort(() => Math.random() - 0.5);
 
   for (var i = 0; i < 3; i++) {
-    buttons[i].textContent = picked[i].author;
+    buttons[i].textContent = picked[i];
     buttons[i].className = "btn btn-outline-dark rounded-pill answerButton";
     buttons[i].disabled = false;
   }
   nextButton.classList.add("d-none");
 
-  var question = picked[Math.floor(Math.random() * 3)];
-  rightAuthor = question.author;
-  quizQuote.textContent = "❝" + question.quote + "❞";
+  rightAuthor = question.getAuthor();
+  quizQuote.textContent = "❝"   + question.getQuote() + "❞";
   questionText.textContent = questionNumber;
 
   timeLeft = 15;
   timerText.textContent = timeLeft;
   clearInterval(timer);
-  timer = setInterval(sec, 1000);
-}
-
-function sec() {
-  timeLeft--;
-  timerText.textContent = timeLeft;
-  if (timeLeft == 0) {
-    showAnswers();
-  }
+  timer = setInterval(() => {
+    timeLeft--;
+    timerText.textContent = timeLeft;
+    if (timeLeft == 0) {
+      showAnswers();
+    }
+  }, 1000);
 }
 
 function checkAnswer() {

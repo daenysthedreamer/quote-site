@@ -24,7 +24,6 @@ class User {
         else {
             this.#username = `user${Math.floor(99999 + Math.random() * 99999)}`
         }
-
     }
 
     setAPIId(APIId) {
