@@ -100,7 +100,7 @@ form div.mb-3 {
     }
 }
 
-.countdownQuiz{
+.countdownQuiz {
     font-size: 225px;
     position: absolute;
     top: 50%;
@@ -109,7 +109,7 @@ form div.mb-3 {
 }
 
 .quizContent,
-.quizResults{
+.quizResults {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -128,20 +128,23 @@ form div.mb-3 {
     animation: blink 0.8s step-end infinite;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
+
     .discoverbtn,
+    .playbtn,
     .authorName,
     .loginPanel {
         text-align: center !important;
     }
 }
 
-@media (max-width: 768px){
-    .quizContent{
+@media (max-width: 768px) {
+    .quizContent {
         margin-top: 50px;
     }
+
     .countdownQuiz,
-    .questionCounter{
+    .questionCounter {
         text-align: center !important;
     }
 }
@@ -233,4 +236,13 @@ input[type="search"]:focus {
 
 .invalid-feedback {
     display: block;
+}
+
+.page-item {
+    cursor: pointer;
+    user-select: none;
+}
+
+.page-item.disabled {
+    cursor: auto
 }

@@ -28,13 +28,7 @@ class User {
     }
 
     setAPIId(APIId) {
-        var wrong = false
-        if (APIId.length < 6) wrong = true;
-        if (!wrong) {
-            this.#APIId = APIId;
-            return true;
-        }
-        return false;
+        this.#APIId = APIId
     }
 
     getUsername() {

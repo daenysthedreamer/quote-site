@@ -62,8 +62,11 @@
                         <button type="button" class="searchbtn">Search</button>
                     </div>
                 </div>
-                <div class="py-4">
-                    <ul class="pagination justify-content-end">
+                <div class="py-4 d-flex">
+                    <div class="my-auto">
+                        <p class="m-0">Viewing <span class="current">0</span>/<span class="limit">0</span></p>
+                    </div>
+                    <ul class="pagination ms-auto justify-content-end">
                         <li class="page-item disabled previous">
                             <a class="page-link">Previous</a>
                         </li>
@@ -85,6 +88,22 @@
         <p class="text-center fw-bold fs-5 py-3">2026 &copy; All rights reserved. &bull; bankitatabanya.hu</p>
     </footer>
 
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/Quote.js"></script>
     <script src="js/User.js"></script>

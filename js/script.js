@@ -7,11 +7,18 @@ var rndquote, rnduserquote;
 async function getRandomQuote() {
     try {
         var response = await fetch("https://dummyjson.com/quotes/random");
+        var response2 = await fetch("https://dummyjson.com/quotes/random");
         var data = await response.json();
+        var data2 = await response2.json();
         rndquote = new Quote(data.author, data.quote);
         document.querySelector(".quoteRandom").innerHTML = `
         <p class="fw-bold fs-4 text-center py-5 fadeInUp-animation">❝${rndquote.getQuote()}❞</p>
         <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote.getAuthor()}</em></p>
+        `
+        rndquote2 = new Quote(data2.author, data2.quote);
+        document.querySelector(".quoteRandom2").innerHTML = `
+        <p class="fw-bold fs-4 text-center py-5 fadeInUp-animation">❝${rndquote2.getQuote()}❞</p>
+        <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote2.getAuthor()}</em></p>
         `
     } catch (error) {
         alert(error)
