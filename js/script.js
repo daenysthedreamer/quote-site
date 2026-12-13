@@ -12,7 +12,7 @@ async function getRandomQuote() {
         var data2 = await response2.json();
         rndquote = new Quote(data.author, data.quote);
         document.querySelector(".quoteRandom").innerHTML = `
-        <p class="fw-bold fs-4 text-center py-5 fadeInUp-animation">❝${rndquote.getQuote()}❞</p>
+        <p class="fw-bold fs-4 text-center pb-5 fadeInUp-animation">❝${rndquote.getQuote()}❞</p>
         <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rndquote.getAuthor()}</em></p>
         `
         rndquote2 = new Quote(data2.author, data2.quote);
@@ -32,7 +32,7 @@ async function getRandomUserQuote() {
         var digit = Math.floor(Math.random() * data.length);
         rnduserquote = new Quote(data[digit].author, data[digit].quote);
         document.querySelector(".quoteUserRandom").innerHTML = `
-        <h2 class="fw-bold fs-4 text-center py-5 fadeInUp-animation">❝${rnduserquote.getQuote()}❞</h2>
+        <h2 class="fw-bold fs-4 text-center pb-5 fadeInUp-animation">❝${rnduserquote.getQuote()}❞</h2>
         <p class="text-dark-secondary authorName fs-5 text-end fadeInUp-animation"><em>&bull;${rnduserquote.getAuthor()}</em></p>
         `
     } catch (error) {
