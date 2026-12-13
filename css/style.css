@@ -1,11 +1,55 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
+@media (max-width: 992px) {
+
+    .discoverbtn,
+    .playbtn,
+    .authorName,
+    .loginPanel {
+        text-align: center !important;
+    }
+
+    .halfwidth {
+        width: 100%;
+    }
+
+    .typewriter {
+        text-align: center;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .quizContent {
+        margin-top: 50px;
+    }
+
+    .countdownQuiz,
+    .questionCounter {
+        text-align: center !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .halfwidth {
+        width: 50%;
+    }
+}
+
 body {
+    display: flex;
+    flex-direction: column;
     font-family: "Playfair Display", serif;
     font-optical-sizing: auto;
     font-weight: 500;
     font-style: normal;
     color: #000;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    flex: 1;
 }
 
 button a {
@@ -93,10 +137,19 @@ form div.mb-3 {
     padding-right: 4px;
 }
 
-@media (min-width: 992px) {
-    .quote-list-fill {
-        flex-grow: 1;
-        height: 0;
+.fav-quote-list {
+    flex-grow: 1;
+    height: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+@media (max-width: 998px) {
+    .fav-quote-list {
+        height: 250px;
+        overflow-y: auto;
+        padding-right: 4px;
     }
 }
 
@@ -116,7 +169,6 @@ form div.mb-3 {
     translate: -50% -50%;
 }
 
-
 .typewriter {
     display: inline-block;
     text-align: left;
@@ -126,26 +178,6 @@ form div.mb-3 {
     content: "|";
     font-weight: normal;
     animation: blink 0.8s step-end infinite;
-}
-
-@media (max-width: 992px) {
-    .discoverbtn,
-    .playbtn,
-    .authorName,
-    .loginPanel {
-        text-align: center !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .quizContent {
-        margin-top: 50px;
-    }
-
-    .countdownQuiz,
-    .questionCounter {
-        text-align: center !important;
-    }
 }
 
 @keyframes blink {
@@ -243,9 +275,9 @@ input[type="search"]:focus {
 }
 
 .page-item.disabled {
-    cursor:auto
+    cursor: auto
 }
 
-.card-footer    {
+.card-footer {
     vertical-align: bottom;
 }
