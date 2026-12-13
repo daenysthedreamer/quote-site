@@ -27,9 +27,6 @@ function loadNav() {
     quizLinks.forEach(obj => {
         obj.href = (isLogged) ? "quiz.html" : "login.html"
     })
-
-    console.log(userjson)
-    console.log(userjson.username)
     usernameArea.innerHTML = `<i class="bi bi-person me-2"></i>${userjson.username}`
 }
 

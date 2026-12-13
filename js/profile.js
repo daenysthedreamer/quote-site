@@ -70,10 +70,8 @@ async function loadFavQuotes() {
         fq = "";
         var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
         var data = await response.json();
-        console.log(data)
         for (let i = 0; i < data.length; i++) {
             if (data[i].favoritedby == loggedUser.getAPIId()) {
-                console.log(data[i].favoritedby)
                 fq = new Quote(data[i].favoritedauthor, data[i].favoritedquote);
                 favquotes.push(fq);
             }

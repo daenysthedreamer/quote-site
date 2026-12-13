@@ -15,7 +15,6 @@ registerbtn.addEventListener('click', async () => {
 
     if (usernameInput.value == "" || passwordInput.value == "" || passwordAgainInput.value == "") {
         errorMessage = "Please fill out every input."
-        console.log(errorMessage)
         valid = false;
     }
     else if (passwordInput.value != passwordAgainInput.value) {
@@ -43,10 +42,8 @@ registerbtn.addEventListener('click', async () => {
         var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/quoteusers");
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
-            console.log(data[i].username)
             if (data[i].username == usernameInput.value) {
                 errorMessage = "This username is taken!"
-                console.log(errorMessage)
                 valid = false;
             }
         }
@@ -121,7 +118,6 @@ async function loginUser(username, password) {
         var goodUser = false;
         var goodPassword = false;
         for (let i = 0; i < data.length; i++) {
-            console.log(data[i])
             if (data[i].username == username) {
                 goodUser = true;
                 if (data[i].password == password) {

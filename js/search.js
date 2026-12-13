@@ -1,5 +1,7 @@
 var quotes = []
 var userQuotes = [];
+var shownQuotes = [];
+var onlyUser = false;
 var q;
 var quoteList = document.querySelector(".quoteList");
 var searchinput = document.querySelector(".searchinput");
@@ -7,6 +9,7 @@ var emptyText = document.querySelector(".emptytext");
 var viewedPage = 0;
 var limit = 15;
 const searchbtn = document.querySelector(".searchbtn");
+var userOnlyBtn = document.querySelector(".userOnlyBtn");
 
 var nextbtn = document.querySelector('.next')
 var previousbtn = document.querySelector('.previous')
@@ -56,7 +59,13 @@ async function getQuotes(param) {
 
 function showQuotes() {
     quoteList.innerHTML = "";
-    var allQuotes = quotes.concat(userQuotes)
+    if (onlyUser) {
+        shownQuotes = userQuotes;
+    }
+    else {
+        shownQuotes = quotes.concat(userQuotes);
+    }
+    var allQuotes = shownQuotes;
     var loadstart = viewedPage * limit
     var loadend = Math.min(viewedPage * limit + limit, allQuotes.length)
     viewedspan.innerHTML = `${loadstart + 1} - ${loadend}`
@@ -65,7 +74,10 @@ function showQuotes() {
     if (allQuotes.length > 0) {
 
         for (let i = loadstart; i < loadend; i++) {
-
+            var favorited = false;
+            for (let j = 0; j < favquotes.length; j++) {
+                if (favquotes[j].getQuote() == allQuotes[i].getQuote()) favorited = true;
+            }
             quoteList.innerHTML += `
                 <div class="quoteItem" >
                     <div class="quoteText">
@@ -75,7 +87,7 @@ function showQuotes() {
                         <div class="author">&bull; ${allQuotes[i].getAuthor()}</div>
                     </div>
                     <div class="quoteBtns">
-                        <button type="button" class="btn btn-outline-warning" onclick="favorite(${i})">Favorite</button>
+                        <button type="button" class="btn ${(!favorited) ? `btn-outline-warning" onclick="favorite(${i})">Favorite</button>` : `btn-warning" onclick="favorite(${i})" disabled>Favorited</button>`}
                     </div>
                 </div>
                 `
@@ -85,8 +97,11 @@ function showQuotes() {
         quoteList.innerHTML = `<p class="fs-3 text-secondary text-center emptytext">No quotes or authors matched the search query.</p>`;
     }
 
-    if (quotes.length < limit || (viewedPage + 1) * limit >= quotes.length) {
+    if (allQuotes.length < limit || (viewedPage + 1) * limit >= allQuotes.length) {
         nextbtn.classList.add('disabled')
+    }
+    else {
+        nextbtn.classList.remove('disabled')
     }
     if (viewedPage == 0) {
         previousbtn.classList.add('disabled')
@@ -102,10 +117,8 @@ async function loadFavQuotes() {
         fq = "";
         var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
         var data = await response.json();
-        console.log(data)
         for (let i = 0; i < data.length; i++) {
             if (data[i].favoritedby == loggedUser.getAPIId()) {
-                console.log(data[i].favoritedby)
                 fq = new Quote(data[i].favoritedauthor, data[i].favoritedquote);
                 favquotes.push(fq);
             }
@@ -123,7 +136,7 @@ async function favorite(index) {
             var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
             var data = await response.json();
             for (let i = 0; i < data.length; i++) {
-                if (data[i].favoritedquote == quotes[index].getQuote()) {
+                if (data[i].favoritedquote == shownQuotes[index].getQuote()) {
                     if (data[i].favoritedby == loggedUser.getAPIId()) {
                         alreadyFavorited = true;
                     }
@@ -141,14 +154,16 @@ async function favorite(index) {
                         "Content-type": "application/json"
                     },
                     body: JSON.stringify({
-                        "favoritedquote": quotes[index].getQuote(),
-                        "favoritedauthor": quotes[index].getAuthor(),
+                        "favoritedquote": shownQuotes[index].getQuote(),
+                        "favoritedauthor": shownQuotes[index].getAuthor(),
                         "favoritedby": loggedUser.getAPIId()
                     })
                 });
                 var data = await response.json();
                 if (data["message"] == "Data created") {
                     showModal("success", "Success", "Quote successfully added to your favorites!")
+                    await loadFavQuotes()
+                    showQuotes()
                 }
             } catch (error) {
                 showModal('danger', 'Error', error + " - is CORS enabled?");
@@ -186,6 +201,20 @@ searchbtn.addEventListener('click', async () => {
     showQuotes(viewedPage);
 })
 
+userOnlyBtn.addEventListener('click', () => {
+    onlyUser = !onlyUser;
+    viewedPage = 0;
+    if (onlyUser) {
+        userOnlyBtn.classList.remove("btn-outline-dark");
+        userOnlyBtn.classList.add("btn-dark");
+    }
+    else {
+        userOnlyBtn.classList.remove("btn-dark");
+        userOnlyBtn.classList.add("btn-outline-dark");
+    }
+    showQuotes();
+})
+
 
 loginref.addEventListener('click', () => {
     window.location.replace("login.html")
@@ -193,5 +222,6 @@ loginref.addEventListener('click', () => {
 
 document.addEventListener('DOMContentLoaded', async () => {
     await getQuotes();
+    if (isLogged) await loadFavQuotes();
     showQuotes(viewedPage)
 })
