@@ -28,7 +28,7 @@ async function loadOwnQuotes() {
     try {
         quotes = [];
         q = "";
-        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/userquotes`);
+        var response = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/userquotes`);
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
             if (data[i].author == loggedUser.getUsername()) {
@@ -68,7 +68,7 @@ async function loadFavQuotes() {
     try {
         favquotes = [];
         fq = "";
-        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var response = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/favoritedquotes`);
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
             if (data[i].favoritedby == loggedUser.getAPIId()) {
@@ -104,7 +104,7 @@ async function showFavQuotes() {
 
 async function saveQuote(q) {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/userquotes", {
+        var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/userquotes", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"

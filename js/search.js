@@ -26,7 +26,7 @@ async function getQuotes(param) {
         var response = await fetch(`https://dummyjson.com/quotes?limit=0`);
         var data = await response.json();
 
-        var userQuotesResponse = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/userquotes`);
+        var userQuotesResponse = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/userquotes`);
         var userQuotesData = await userQuotesResponse.json();
         if (!param) {
             for (let i = 0; i < data.quotes.length; i++) {
@@ -74,9 +74,11 @@ function showQuotes() {
     if (allQuotes.length > 0) {
 
         for (let i = loadstart; i < loadend; i++) {
-            var favorited = false;
-            for (let j = 0; j < favquotes.length; j++) {
-                if (favquotes[j].getQuote() == allQuotes[i].getQuote()) favorited = true;
+            if (isLogged) {
+                var favorited = false;
+                for (let j = 0; j < favquotes.length; j++) {
+                    if (favquotes[j].getQuote() == allQuotes[i].getQuote()) favorited = true;
+                }
             }
             quoteList.innerHTML += `
                 <div class="quoteItem" >
@@ -115,7 +117,7 @@ async function loadFavQuotes() {
     try {
         favquotes = [];
         fq = "";
-        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var response = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/favoritedquotes`);
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
             if (data[i].favoritedby == loggedUser.getAPIId()) {
@@ -133,7 +135,7 @@ async function favorite(index) {
         var alreadyFavorited = false;
         loginref.classList.add('d-none')
         try {
-            var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+            var response = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/favoritedquotes`);
             var data = await response.json();
             for (let i = 0; i < data.length; i++) {
                 if (data[i].favoritedquote == shownQuotes[index].getQuote()) {
@@ -148,7 +150,7 @@ async function favorite(index) {
 
         if (!alreadyFavorited) {
             try {
-                var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes", {
+                var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/favoritedquotes", {
                     method: "POST",
                     headers: {
                         "Content-type": "application/json"

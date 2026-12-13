@@ -9,6 +9,7 @@ var navBtns = document.querySelector('.btns')
 var navRegister = document.querySelector('.navRegister')
 var navSignOut = document.querySelector('.navSignOut')
 var profileLinks = document.querySelectorAll('.profileLink')
+var navQuizLink = document.querySelector('.nav-quiz')
 var quizLinks = document.querySelectorAll('.quizLink')
 
 const myModal = new bootstrap.Modal('.modal')
@@ -21,6 +22,7 @@ function loadNav() {
     usernameArea.classList.toggle('d-none', !isLogged);
     navRegister.classList.toggle('d-none', isLogged);
     navSignOut.classList.toggle('d-none', !isLogged);
+    navQuizLink.classList.toggle('d-none', !isLogged)
     profileLinks.forEach(obj => {
         obj.href = (isLogged) ? "profile.html" : "login.html"
     })

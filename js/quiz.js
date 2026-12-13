@@ -35,7 +35,7 @@ async function loadFavQuotes() {
     try {
         favquotes = [];
         fq = "";
-        var response = await fetch(`https://reeldev.hu/api/6b127f04ca96a920033744/favoritedquotes`);
+        var response = await fetch(`https://reeldev.hu/api/6b127f03b15ee265479297/favoritedquotes`);
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
             if (data[i].favoritedby == loggedUser.getAPIId()) {

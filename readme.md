@@ -1,0 +1,3 @@
+- github: https://github.com/daenysthedreamer/quote-site
+- trello: https://trello.com/invite/b/6b0edf5afd138fc943c91918/ATTI24778b193c95f3178053fc50ac5307c2B6BEE92B/quotebase
+- figma: https://www.figma.com/design/pqxxtTwbzRnIyQa1UFhNR9/QuoteBase?node-id=0-1&t=flsNpbs7zaYoy57N-1

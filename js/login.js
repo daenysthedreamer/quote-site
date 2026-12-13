@@ -39,7 +39,7 @@ registerbtn.addEventListener('click', async () => {
     }
 
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/quoteusers");
+        var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/quoteusers");
         var data = await response.json();
         for (let i = 0; i < data.length; i++) {
             if (data[i].username == usernameInput.value) {
@@ -91,7 +91,7 @@ loginbtn.addEventListener('click', async () => {
 
 async function saveUser() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/quoteusers", {
+        var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/quoteusers", {
             method: "POST",
             headers: {
                 "Content-type": "application/json"
@@ -113,7 +113,7 @@ async function saveUser() {
 var loggedUser;
 async function loginUser(username, password) {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/quoteusers");
+        var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/quoteusers");
         var data = await response.json();
         var goodUser = false;
         var goodPassword = false;
@@ -172,7 +172,9 @@ function deleteLetter() {
 
 var registerSwitch = document.querySelector('.registerSwitch')
 var currentState = (registerSwitch.innerHTML == "Log in!")
-registerSwitch.addEventListener('click', function swapState() {
+registerSwitch.addEventListener('click', () => {
+    document.querySelectorAll('input').forEach(obj => obj.classList.remove('is-invalid'))
+    errormsg.classList.add('d-none')
     if (currentState) {
         registerSwitch.innerHTML = "Register!"
         document.querySelector(".loginModalTitle").innerHTML = "Sign into your account!"

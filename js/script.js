@@ -1,7 +1,3 @@
-const marqueeTop = document.querySelector(".marqueeTop")
-const marqueeBottom = document.querySelector(".marqueeBottom")
-const topQuote = document.querySelector(".topQuote")
-const bottomQuote = document.querySelector(".bottomQuote")
 var rndquote, rnduserquote;
 
 async function getRandomQuote() {
@@ -27,7 +23,7 @@ async function getRandomQuote() {
 
 async function getRandomUserQuote() {
     try {
-        var response = await fetch("https://reeldev.hu/api/6b127f04ca96a920033744/userquotes");
+        var response = await fetch("https://reeldev.hu/api/6b127f03b15ee265479297/userquotes");
         var data = await response.json();
         var digit = Math.floor(Math.random() * data.length);
         rnduserquote = new Quote(data[digit].author, data[digit].quote);

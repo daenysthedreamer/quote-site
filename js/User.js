@@ -9,7 +9,7 @@ class User {
 
     setUsername(username) {
         var wrong = false
-        if (username.length < 0 || username.length > 20) wrong = true;
+        if (username.length == 0 || username.length > 20) wrong = true;
         else {
             for (let i = 0; i < username.length; i++) {
                 if ((username[i] < 'a' || username[i] > 'z') && (username[i] < 'A' || username[i] > 'Z') && (username[i] < '0' || username[i] > '9')) {
